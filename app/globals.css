@@ -1,0 +1,657 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Vasper Energy — design tokens
+   Brand: deep navy #111C3B · solar gold #E7A330 · warm ivory #EFECE4
+          white #FFFFFF · brand blue #1E84C2
+   ========================================================================== */
+
+@theme {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-display: var(--font-sora), var(--font-manrope), ui-sans-serif,
+    system-ui, sans-serif;
+
+  /* Navy */
+  --color-navy-950: #0b142b;
+  --color-navy-900: #111c3b;
+  --color-navy-800: #1b2a50;
+  --color-navy-700: #293b66;
+  --color-navy-600: #3c4e79;
+  --color-navy-100: #e8ecf5;
+  --color-navy-50: #f5f7fb;
+
+  /* Gold */
+  --color-gold-700: #b87816;
+  --color-gold-600: #d18b20;
+  --color-gold-500: #e7a330;
+  --color-gold-300: #f2c66f;
+  --color-gold-100: #fff1d2;
+  --color-gold-50: #fff8e8;
+
+  /* Blue */
+  --color-blue-700: #155d8b;
+  --color-blue-600: #1974a8;
+  --color-blue-500: #1e84c2;
+  --color-blue-300: #7dbce0;
+  --color-blue-100: #dceff9;
+  --color-blue-50: #f1f9fd;
+
+  /* Neutrals */
+  --color-ivory: #efece4;
+  --color-surface: #ffffff;
+  --color-line: #dad8d0;
+  --color-muted: #5b6475;
+  --color-ink: #111c3b;
+
+  /* Status */
+  --color-success: #16803c;
+  --color-error: #c62828;
+  --color-warning: #b7791f;
+
+  /* Depth — navy-tinted, diffuse */
+  --shadow-xs: 0 1px 2px rgba(17, 28, 59, 0.06);
+  --shadow-sm: 0 2px 6px rgba(17, 28, 59, 0.06),
+    0 1px 2px rgba(17, 28, 59, 0.04);
+  --shadow-card: 0 10px 30px -12px rgba(17, 28, 59, 0.16),
+    0 2px 6px rgba(17, 28, 59, 0.04);
+  --shadow-float: 0 30px 70px -30px rgba(17, 28, 59, 0.35),
+    0 8px 20px -12px rgba(17, 28, 59, 0.12);
+  --shadow-nav: 0 12px 30px -18px rgba(17, 28, 59, 0.45);
+
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-card: 1.125rem;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    background-image: radial-gradient(
+        60rem 34rem at 100% -8%,
+        rgba(231, 163, 48, 0.14),
+        transparent 62%
+      ),
+      radial-gradient(
+        52rem 36rem at -6% 18%,
+        rgba(30, 132, 194, 0.1),
+        transparent 58%
+      );
+    background-attachment: fixed;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01" on, "cv11" on;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: #f2c66f;
+    color: #111c3b;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-500);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Layout primitives
+   ========================================================================== */
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .section-y {
+    padding-block: 4.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .section-y {
+      padding-block: 5.75rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .section-y {
+      padding-block: 6.75rem;
+    }
+  }
+}
+
+@layer components {
+  .display-xl {
+    font-size: clamp(2.4rem, 1.35rem + 3.5vw, 4.05rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+
+  .display-lg {
+    font-size: clamp(1.95rem, 1.2rem + 2.4vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.028em;
+  }
+
+  .display-md {
+    font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2rem);
+    line-height: 1.16;
+  }
+
+  .lead {
+    font-size: clamp(1.02rem, 0.98rem + 0.25vw, 1.15rem);
+    line-height: 1.72;
+    color: var(--color-muted);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-navy-700);
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 1.5rem;
+    height: 2px;
+    background: var(--color-gold-500);
+    border-radius: 2px;
+  }
+
+  .eyebrow-on-dark {
+    color: var(--color-gold-300);
+  }
+
+  .eyebrow-plain::before {
+    display: none;
+  }
+
+  /* ---------- Buttons ---------- */
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border-radius: 0.65rem;
+    padding: 0.82rem 1.3rem;
+    font-size: 0.93rem;
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    line-height: 1.2;
+    min-height: 2.9rem;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.22s ease, color 0.22s ease,
+      border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+
+  .btn .btn-arrow {
+    transition: transform 0.24s var(--ease-out-soft);
+  }
+
+  .btn:hover .btn-arrow {
+    transform: translateX(3px);
+  }
+
+  .btn-gold {
+    background-color: var(--color-gold-500);
+    background-image: linear-gradient(
+      135deg,
+      #f8d68f 0%,
+      #e7a330 52%,
+      #cd851c 100%
+    );
+    color: var(--color-navy-900);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset,
+      0 10px 22px -12px rgba(184, 120, 22, 0.55), var(--shadow-sm);
+  }
+
+  .btn-gold:hover {
+    background-color: var(--color-gold-300);
+    background-image: linear-gradient(
+      135deg,
+      #ffe2ac 0%,
+      #f0b34a 52%,
+      #d99225 100%
+    );
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset,
+      0 16px 30px -14px rgba(184, 120, 22, 0.6), var(--shadow-card);
+  }
+
+  .btn-navy {
+    background-color: var(--color-navy-900);
+    background-image: linear-gradient(
+      135deg,
+      #25375f 0%,
+      #14203f 52%,
+      #0b142b 100%
+    );
+    color: #ffffff;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset, var(--shadow-sm);
+  }
+
+  .btn-navy:hover {
+    background-color: var(--color-navy-800);
+    background-image: linear-gradient(
+      135deg,
+      #2c416e 0%,
+      #18274a 52%,
+      #0d1730 100%
+    );
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.16) inset, var(--shadow-card);
+  }
+
+  .btn-outline {
+    border-color: var(--color-line);
+    background-color: transparent;
+    color: var(--color-navy-900);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--color-navy-600);
+    background-color: #ffffff;
+  }
+
+  .btn-outline-light {
+    border-color: rgba(255, 255, 255, 0.32);
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.04);
+  }
+
+  .btn-outline-light:hover {
+    border-color: rgba(255, 255, 255, 0.6);
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .btn-sm {
+    padding: 0.55rem 0.95rem;
+    font-size: 0.82rem;
+    min-height: 2.35rem;
+    border-radius: 0.55rem;
+  }
+
+  /* ---------- Surfaces ---------- */
+
+  .card {
+    background-color: var(--color-surface);
+    background-image: linear-gradient(
+      160deg,
+      #ffffff 0%,
+      #fdfcf8 54%,
+      #faf7f0 100%
+    );
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .card-hover {
+    transition: transform 0.32s var(--ease-out-soft),
+      box-shadow 0.32s var(--ease-out-soft), border-color 0.32s ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card);
+    border-color: #c5c2b6;
+  }
+
+  .grid-lines {
+    background-image: linear-gradient(
+        to right,
+        rgba(17, 28, 59, 0.055) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, rgba(17, 28, 59, 0.055) 1px, transparent 1px);
+    background-size: 46px 46px;
+  }
+
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--color-navy-900);
+    transition: color 0.2s ease;
+  }
+
+  .link-arrow svg {
+    transition: transform 0.24s var(--ease-out-soft);
+  }
+
+  .link-arrow:hover {
+    color: var(--color-blue-700);
+  }
+
+  .link-arrow:hover svg {
+    transform: translateX(3px);
+  }
+
+  /* ---------- Forms ---------- */
+
+  .field-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--color-navy-900);
+    margin-bottom: 0.4rem;
+  }
+
+  .field {
+    width: 100%;
+    border-radius: 0.6rem;
+    border: 1px solid var(--color-line);
+    background-color: #ffffff;
+    color: var(--color-navy-900);
+    padding: 0.7rem 0.85rem;
+    font-size: 0.92rem;
+    line-height: 1.4;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .field::placeholder {
+    color: #8a90a0;
+  }
+
+  .field:hover {
+    border-color: #c2bfb3;
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: var(--color-blue-500);
+    box-shadow: 0 0 0 3px rgba(30, 132, 194, 0.18);
+  }
+
+  .field[aria-invalid="true"] {
+    border-color: var(--color-error);
+    box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.12);
+  }
+
+  .field-hint {
+    font-size: 0.76rem;
+    color: var(--color-muted);
+    margin-top: 0.3rem;
+  }
+
+  .field-error {
+    display: flex;
+    gap: 0.3rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-error);
+    margin-top: 0.3rem;
+  }
+}
+
+/* ==========================================================================
+   Motion — reveal on scroll, entrance
+   ========================================================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s var(--ease-out-soft),
+    transform 0.7s var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-clip {
+  opacity: 0;
+  clip-path: inset(0 0 12% 0);
+  transform: translateY(10px);
+  transition: opacity 0.8s var(--ease-out-soft),
+    clip-path 0.8s var(--ease-out-soft), transform 0.8s var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-clip[data-visible="true"] {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-clip {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+}
+
+/* Static ambient gradient wash for the hero */
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      30rem 22rem at 84% 2%,
+      rgba(231, 163, 48, 0.3),
+      transparent 66%
+    ),
+    radial-gradient(
+      38rem 26rem at 96% 46%,
+      rgba(30, 132, 194, 0.14),
+      transparent 70%
+    ),
+    radial-gradient(
+      34rem 26rem at 4% 96%,
+      rgba(30, 132, 194, 0.12),
+      transparent 72%
+    ),
+    radial-gradient(
+      50rem 30rem at 50% -10%,
+      rgba(255, 255, 255, 0.85),
+      transparent 70%
+    );
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Gradients — surfaces, mesh panels, navigation island
+   ========================================================================== */
+
+.section-surface-light {
+  background-color: #ffffff;
+  background-image: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #fdfcf8 58%,
+    #f7f4ec 100%
+  );
+}
+
+.section-surface-ivory {
+  background-color: var(--color-ivory);
+  background-image: linear-gradient(
+    180deg,
+    #f4f1e9 0%,
+    #efece4 46%,
+    #f8f5ee 100%
+  );
+}
+
+.bg-mesh-navy {
+  background-color: #0b142b;
+  background-image: radial-gradient(
+      46rem 28rem at 88% -6%,
+      rgba(231, 163, 48, 0.22),
+      transparent 62%
+    ),
+    radial-gradient(
+      40rem 30rem at 4% 104%,
+      rgba(30, 132, 194, 0.26),
+      transparent 66%
+    ),
+    linear-gradient(135deg, #0b142b 0%, #152346 52%, #0a1226 100%);
+}
+
+.nav-island {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: #0d1730;
+  background-image: radial-gradient(
+      120% 190% at 0% -20%,
+      rgba(231, 163, 48, 0.3),
+      transparent 48%
+    ),
+    radial-gradient(
+      130% 200% at 100% -30%,
+      rgba(30, 132, 194, 0.34),
+      transparent 58%
+    ),
+    linear-gradient(115deg, #0a1226 0%, #16244a 52%, #0a1226 100%);
+  box-shadow: 0 20px 45px -22px rgba(6, 12, 28, 0.7),
+    0 2px 10px rgba(6, 12, 28, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+.nav-island::after {
+  content: "";
+  position: absolute;
+  inset-inline: 14%;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(242, 198, 111, 0.7),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.nav-island[data-scrolled="true"] {
+  background-image: radial-gradient(
+      120% 190% at 0% -20%,
+      rgba(231, 163, 48, 0.24),
+      transparent 46%
+    ),
+    radial-gradient(
+      130% 200% at 100% -30%,
+      rgba(30, 132, 194, 0.28),
+      transparent 56%
+    ),
+    linear-gradient(115deg, #08101f 0%, #121e40 52%, #08101f 100%);
+  box-shadow: 0 26px 55px -24px rgba(4, 9, 22, 0.8),
+    0 4px 14px rgba(4, 9, 22, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/*
+ * Space reserved for the fixed navigation island. Applied inside each first
+ * section (not on <main>) so the section gradient runs behind the island
+ * instead of leaving a seam at the top of the page.
+ */
+:root {
+  --nav-offset: 4.35rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --nav-offset: 5.4rem;
+  }
+}
+
+/* Accordion for FAQ */
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq-icon {
+  transition: transform 0.28s var(--ease-out-soft);
+}
+
+.faq-item[open] .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq-item[open] summary {
+  color: var(--color-navy-900);
+}

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="84 52 300 400" width="300" height="400" fill="none" role="img" aria-label="Vasper Energy">
+  <title>Vasper Energy</title>
+  <g transform="translate(99 181) rotate(-20)">
+    <rect x="0.75" y="0.75" width="21.2" height="39.9" rx="1.5" fill="#1C72D2"/>
+    <rect x="23.45" y="0.75" width="21.2" height="39.9" rx="1.5" fill="#1C72D2"/>
+    <rect x="46.15" y="0.75" width="21.2" height="39.9" rx="1.5" fill="#1C72D2"/>
+    <rect x="0.75" y="42.15" width="21.2" height="39.9" rx="1.5" fill="#1C72D2"/>
+    <rect x="23.45" y="42.15" width="21.2" height="39.9" rx="1.5" fill="#1C72D2"/>
+    <rect x="46.15" y="42.15" width="21.2" height="39.9" rx="1.5" fill="#1C72D2"/>
+    <rect x="0.75" y="83.55" width="21.2" height="39.9" rx="1.5" fill="#1C72D2"/>
+    <rect x="23.45" y="83.55" width="21.2" height="39.9" rx="1.5" fill="#1C72D2"/>
+    <rect x="46.15" y="83.55" width="21.2" height="39.9" rx="1.5" fill="#1C72D2"/>
+    <rect x="0.75" y="124.95" width="21.2" height="39.9" rx="1.5" fill="#1C72D2"/>
+    <rect x="23.45" y="124.95" width="21.2" height="39.9" rx="1.5" fill="#1C72D2"/>
+    <rect x="46.15" y="124.95" width="21.2" height="39.9" rx="1.5" fill="#1C72D2"/>
+    <rect x="0.75" y="166.35" width="21.2" height="39.9" rx="1.5" fill="#1C72D2"/>
+    <rect x="23.45" y="166.35" width="21.2" height="39.9" rx="1.5" fill="#1C72D2"/>
+    <rect x="46.15" y="166.35" width="21.2" height="39.9" rx="1.5" fill="#1C72D2"/>
+    <rect x="0.75" y="207.75" width="21.2" height="39.9" rx="1.5" fill="#1C72D2"/>
+    <rect x="23.45" y="207.75" width="21.2" height="39.9" rx="1.5" fill="#1C72D2"/>
+    <rect x="46.15" y="207.75" width="21.2" height="39.9" rx="1.5" fill="#1C72D2"/>
+    <rect x="0.75" y="249.15" width="21.2" height="39.9" rx="1.5" fill="#1C72D2"/>
+    <rect x="23.45" y="249.15" width="21.2" height="39.9" rx="1.5" fill="#1C72D2"/>
+    <rect x="46.15" y="249.15" width="21.2" height="39.9" rx="1.5" fill="#1C72D2"/>
+  </g>
+  <path d="M262 430Q367 326 360 178Q255 282 262 430Z" fill="#4CA232" stroke="#3E8C2A" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M350 197Q296 306 267 421" stroke="#37822A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M270 66C276 96 288 106 312 111C288 116 276 126 270 156C264 126 252 116 228 111C252 106 264 96 270 66Z" fill="#F5A81E"/>
+</svg>
