@@ -24,11 +24,11 @@ export function WhyVasper() {
             />
 
             <Reveal delay={200}>
-              <div className="mt-8 rounded-xl border border-line bg-white p-5 shadow-xs">
-                <p className="font-display text-[0.95rem] font-semibold text-navy-900">
+              <div className="card-navy mt-8 rounded-xl p-5">
+                <p className="font-display text-[0.95rem] font-semibold text-white">
                   What we will not claim
                 </p>
-                <p className="mt-1.5 text-[0.84rem] leading-relaxed text-muted">
+                <p className="mt-1.5 text-[0.84rem] leading-relaxed text-navy-100/70">
                   Lowest price, guaranteed delivery or verified supplier
                   rankings. Sourcing outcomes depend on category, quantity and
                   availability — so we quote specifics and state the terms.

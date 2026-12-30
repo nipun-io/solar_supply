@@ -186,17 +186,17 @@ export function ProductDetail({ product }: { product: ProductCategory }) {
             </Reveal>
 
             <Reveal delay={180}>
-              <div className="mt-7 rounded-xl border border-line bg-white p-5">
-                <p className="text-[0.72rem] font-bold uppercase tracking-[0.14em] text-blue-700">
+              <div className="card-navy mt-7 rounded-xl p-5">
+                <p className="text-[0.72rem] font-bold uppercase tracking-[0.14em] text-gold-300">
                   Include in your enquiry
                 </p>
                 <ul className="mt-3 space-y-2.5">
                   {product.requirementPrompt.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2 text-[0.86rem] text-navy-800"
+                      className="flex items-start gap-2 text-[0.86rem] text-navy-100/85"
                     >
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-gold-300" />
                       {item}
                     </li>
                   ))}

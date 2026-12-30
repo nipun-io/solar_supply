@@ -20,9 +20,9 @@ export function Problems() {
             body="Equipment sourcing is not the work you set out to do — it is the work that stands between you and the project. These are the friction points we hear from solar businesses."
           />
           <Reveal delay={200}>
-            <div className="mt-8 rounded-xl border border-line bg-[linear-gradient(140deg,#fff8e8,#f3f0e7_70%)] p-5">
-              <p className="text-[0.86rem] leading-relaxed text-navy-800">
-                <span className="font-semibold text-navy-900">
+            <div className="card-navy mt-8 rounded-xl p-5">
+              <p className="text-[0.86rem] leading-relaxed text-navy-100/80">
+                <span className="font-semibold text-gold-300">
                   What usually happens:
                 </span>{" "}
                 five suppliers, three quotation formats, two weeks of follow-up,

@@ -53,32 +53,30 @@ export function Market() {
         <dl className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {marketStats.map((stat, index) => (
             <Reveal key={stat.label} delay={index * 90}>
-              <div className="border-t border-white/15 pt-5">
-                <dt className="sr-only">{stat.label}</dt>
-                <dd>
-                  <p className="font-display text-[2.1rem] font-semibold leading-none tracking-tight text-gold-300 sm:text-[2.4rem]">
-                    <CountUp value={stat.value} decimals={stat.decimals} />
-                    <span className="text-[1.05rem] font-medium text-gold-300/90">
-                      {stat.suffix}
-                    </span>
-                  </p>
-                  <p className="mt-3 text-[0.86rem] font-medium leading-snug text-white">
-                    {stat.label}
-                  </p>
-                  <p className="mt-1.5 text-[0.75rem] leading-relaxed text-navy-100/55">
-                    {stat.period}
-                  </p>
-                  <a
-                    href={stat.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-1 text-[0.72rem] text-blue-300 underline decoration-white/25 underline-offset-2 hover:text-white"
-                  >
-                    {stat.source}
-                    <ArrowUpRight className="h-3 w-3" />
-                  </a>
-                </dd>
-              </div>
+              <dt className="sr-only">{stat.label}</dt>
+              <dd className="border-t border-white/15 pt-5">
+                <p className="font-display text-[2.1rem] font-semibold leading-none tracking-tight text-gold-300 sm:text-[2.4rem]">
+                  <CountUp value={stat.value} decimals={stat.decimals} />
+                  <span className="text-[1.05rem] font-medium text-gold-300/90">
+                    {stat.suffix}
+                  </span>
+                </p>
+                <p className="mt-3 text-[0.86rem] font-medium leading-snug text-white">
+                  {stat.label}
+                </p>
+                <p className="mt-1.5 text-[0.75rem] leading-relaxed text-navy-100/55">
+                  {stat.period}
+                </p>
+                <a
+                  href={stat.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-flex items-center gap-1 text-[0.72rem] text-blue-300 underline decoration-white/25 underline-offset-2 hover:text-white"
+                >
+                  {stat.source}
+                  <ArrowUpRight className="h-3 w-3" />
+                </a>
+              </dd>
             </Reveal>
           ))}
         </dl>

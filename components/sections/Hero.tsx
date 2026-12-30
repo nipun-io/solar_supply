@@ -11,8 +11,12 @@ const assurancePoints = [
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#f8f5ee_0%,#efece4_44%,#fbfaf6_100%)] pt-[var(--nav-offset)]">
+    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#f8f5ee_0%,#efece4_44%,#f6f2e8_100%)] pt-[var(--nav-offset)]">
       <div className="hero-glow" aria-hidden="true" />
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-[linear-gradient(to_top,#f6f2e8,rgba(246,242,232,0))]"
+        aria-hidden="true"
+      />
       <div
         className="grid-lines absolute inset-0 opacity-70 [mask-image:radial-gradient(70%_60%_at_50%_30%,black,transparent)]"
         aria-hidden="true"
@@ -96,7 +100,8 @@ export function Hero() {
                   src="/images/pv-modules.jpg"
                   alt="Solar PV modules mounted on aluminium racks at an outdoor installation"
                   fill
-                  priority
+                  preload
+                  fetchPriority="high"
                   sizes="(min-width: 1024px) 46vw, 100vw"
                   className="object-cover"
                 />
@@ -123,7 +128,7 @@ export function Hero() {
                     Illustrative enquiry format
                   </p>
                 </div>
-                <span className="rounded-full bg-gold-50 px-2.5 py-1 text-[0.62rem] font-bold uppercase tracking-[0.1em] text-gold-700 ring-1 ring-gold-300/60">
+                <span className="rounded-full bg-gold-50 px-2.5 py-1 text-[0.62rem] font-bold uppercase tracking-[0.1em] text-gold-800 ring-1 ring-gold-300/60">
                   B2B quote
                 </span>
               </div>

@@ -1,10 +1,10 @@
 # Vasper Energy — website
 
-B2B solar equipment sourcing and distribution site built with Next.js 15 (App Router), React 19, TypeScript and Tailwind CSS v4.
+B2B solar equipment sourcing and distribution site built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS v4.
 
 ## Requirements
 
-- Node.js 20 or newer (Next.js 15 needs at least 18.18)
+- Node.js 20.9 or newer (required by Next.js 16)
 - npm 10 or newer
 
 Check your versions:

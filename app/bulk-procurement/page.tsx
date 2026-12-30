@@ -241,11 +241,11 @@ export default function BulkProcurementPage() {
             </ol>
 
             <Reveal delay={120}>
-              <div className="mt-5 rounded-xl border border-navy-900/10 bg-white p-5">
-                <p className="font-display text-[0.95rem] font-semibold text-navy-900">
+              <div className="card-navy mt-5 rounded-xl p-5">
+                <p className="font-display text-[0.95rem] font-semibold text-white">
                   Repeat supply
                 </p>
-                <p className="mt-1.5 text-[0.84rem] leading-relaxed text-muted">
+                <p className="mt-1.5 text-[0.84rem] leading-relaxed text-navy-100/70">
                   Dealers and installers with recurring requirements can share a
                   standard specification once and request quotations against it
                   as volumes change.

@@ -28,3 +28,9 @@ next-env.d.ts
 
 # local verification screenshots
 artifacts/
+/freebuff-sites-build/
+/.open-next/
+/.wrangler/
+# generated on publish by Freebuff Sites
+/freebuff.wrangler.jsonc
+/freebuff.open-next.config.ts

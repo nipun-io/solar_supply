@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
+    // Optimised images are immutable per URL; let browsers cache them for 31 days.
+    minimumCacheTTL: 2678400,
   },
   /**
    * Canonical route structure — every navigation option has its own page:

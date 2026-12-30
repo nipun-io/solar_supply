@@ -30,6 +30,7 @@ export const metadata: Metadata = {
     title: "Request a solar equipment quotation | Vasper Energy",
     description:
       "Share your product requirement or project details and receive a quotation built around your quantity, specification and delivery location.",
+    images: ["/og-image.png"],
   },
 };
 
@@ -133,8 +134,8 @@ export default async function ContactPage({
             </Reveal>
 
             <Reveal delay={90}>
-              <div className="card p-6">
-                <h2 className="font-display text-[1.05rem] font-semibold text-navy-900">
+              <div className="card-navy rounded-[var(--radius-card)] p-6">
+                <h2 className="font-display text-[1.05rem] font-semibold text-white">
                   Direct contact
                 </h2>
 
@@ -146,9 +147,9 @@ export default async function ContactPage({
                       <li>
                         <a
                           href={telHref(phone)}
-                          className="inline-flex items-center gap-2 text-navy-800 hover:text-blue-700"
+                          className="inline-flex items-center gap-2 text-navy-100/85 hover:text-gold-300"
                         >
-                          <Phone className="text-gold-600" />
+                          <Phone className="text-gold-300" />
                           {phone}
                         </a>
                       </li>
@@ -157,9 +158,9 @@ export default async function ContactPage({
                       <li>
                         <a
                           href={`mailto:${email}`}
-                          className="inline-flex items-center gap-2 break-all text-navy-800 hover:text-blue-700"
+                          className="inline-flex items-center gap-2 break-all text-navy-100/85 hover:text-gold-300"
                         >
-                          <Mail className="text-gold-600" />
+                          <Mail className="text-gold-300" />
                           {email}
                         </a>
                       </li>
@@ -173,22 +174,22 @@ export default async function ContactPage({
                           )}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 text-navy-800 hover:text-blue-700"
+                          className="inline-flex items-center gap-2 text-navy-100/85 hover:text-gold-300"
                         >
-                          <WhatsApp className="text-gold-600" />
+                          <WhatsApp className="text-gold-300" />
                           WhatsApp business enquiry
                         </a>
                       </li>
                     ) : null}
                   </ul>
                 ) : (
-                  <div className="mt-3 rounded-lg border border-dashed border-line bg-ivory/70 p-4">
-                    <p className="text-[0.8rem] font-semibold text-navy-900">
+                  <div className="mt-3 rounded-lg border border-dashed border-white/25 bg-white/5 p-4">
+                    <p className="text-[0.8rem] font-semibold text-white">
                       Business contact details are not published yet.
                     </p>
-                    <p className="mt-1 text-[0.79rem] leading-relaxed text-muted">
+                    <p className="mt-1 text-[0.79rem] leading-relaxed text-navy-100/65">
                       Add the phone number, email address and WhatsApp number in{" "}
-                      <code className="rounded bg-white px-1.5 py-0.5 font-mono text-[0.72rem] text-navy-900">
+                      <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[0.72rem] text-gold-300">
                         lib/site.ts
                       </code>{" "}
                       to display them here. The quotation form above is the
@@ -197,12 +198,12 @@ export default async function ContactPage({
                   </div>
                 )}
 
-                <div className="mt-5 border-t border-line pt-4">
-                  <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-blue-700">
+                <div className="mt-5 border-t border-white/10 pt-4">
+                  <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-gold-300">
                     Office
                   </p>
-                  <p className="mt-2 flex items-start gap-2 text-[0.85rem] leading-relaxed text-navy-800">
-                    <MapPin className="mt-0.5 shrink-0 text-gold-600" />
+                  <p className="mt-2 flex items-start gap-2 text-[0.85rem] leading-relaxed text-navy-100/80">
+                    <MapPin className="mt-0.5 shrink-0 text-gold-300" />
                     <span>
                       {isConfigured(location)
                         ? location
@@ -214,27 +215,27 @@ export default async function ContactPage({
                       href={mapsHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="link-arrow mt-3 !text-[0.8rem]"
+                      className="link-arrow mt-3 !text-[0.8rem] !text-gold-300 hover:!text-white"
                     >
                       Get directions
                       <ArrowUpRight className="h-4 w-4" />
                     </a>
                   ) : null}
-                  <p className="mt-3 text-[0.78rem] text-muted">{hours}</p>
+                  <p className="mt-3 text-[0.78rem] text-navy-100/55">{hours}</p>
                 </div>
               </div>
             </Reveal>
 
             <Reveal delay={160}>
-              <div className="bg-mesh-navy rounded-xl p-6 text-white ring-1 ring-white/10">
-                <p className="eyebrow eyebrow-on-dark">Faster quoting</p>
-                <p className="mt-3 text-[0.88rem] leading-relaxed text-navy-100/75">
+              <div className="rounded-xl border border-gold-300/70 bg-[linear-gradient(145deg,#fff8e8_0%,#fff1d2_58%,#f6e4bd_100%)] p-6 shadow-card">
+                <p className="eyebrow">Faster quoting</p>
+                <p className="mt-3 text-[0.88rem] leading-relaxed text-navy-800">
                   Know the category and quantity already? Send it directly and
                   we will skip the discovery questions.
                 </p>
                 <Link
                   href="/products"
-                  className="link-arrow mt-4 !text-gold-300 hover:!text-white"
+                  className="link-arrow mt-4"
                 >
                   Browse product categories
                   <ArrowRight className="h-4 w-4" />

@@ -48,11 +48,20 @@ export const metadata: Metadata = {
     title:
       "Vasper Energy — Solar Equipment Sourcing for Dealers, Installers & EPCs",
     description: siteConfig.shortDescription,
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Vasper Energy — solar procurement, made simpler. B2B solar equipment sourcing for India.",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Vasper Energy — Solar procurement, made simpler.",
     description: siteConfig.shortDescription,
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,

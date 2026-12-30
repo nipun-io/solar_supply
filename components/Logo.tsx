@@ -26,7 +26,9 @@ export function Logo({
   return (
     <Link
       href={href}
-      aria-label="Vasper Energy — home"
+      // Accessible name matches the visible wordmark; the mark-only variant has
+      // no text, so it keeps an explicit label.
+      aria-label={markOnly ? "Vasper Energy — home" : undefined}
       className={`group inline-flex items-center gap-2.5 rounded-md ${className}`}
     >
       <BrandMark

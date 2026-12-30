@@ -22,6 +22,7 @@
   --color-navy-50: #f5f7fb;
 
   /* Gold */
+  --color-gold-800: #7a4e0c;
   --color-gold-700: #b87816;
   --color-gold-600: #d18b20;
   --color-gold-500: #e7a330;
@@ -77,15 +78,21 @@
   body {
     background-color: var(--color-ivory);
     background-image: radial-gradient(
-        60rem 34rem at 100% -8%,
-        rgba(231, 163, 48, 0.14),
+        72rem 44rem at 104% -10%,
+        rgba(231, 163, 48, 0.38),
         transparent 62%
       ),
       radial-gradient(
-        52rem 36rem at -6% 18%,
-        rgba(30, 132, 194, 0.1),
-        transparent 58%
-      );
+        64rem 46rem at -10% 12%,
+        rgba(30, 132, 194, 0.3),
+        transparent 60%
+      ),
+      radial-gradient(
+        56rem 40rem at 46% 112%,
+        rgba(17, 28, 59, 0.16),
+        transparent 64%
+      ),
+      linear-gradient(168deg, #f8f4ea 0%, #efece4 54%, #f5f0e5 100%);
     background-attachment: fixed;
     color: var(--color-ink);
     font-family: var(--font-sans);
@@ -499,55 +506,119 @@
   }
 }
 
-/* Static ambient gradient wash for the hero */
+  /* Static ambient gradient wash for the hero */
 .hero-glow {
   position: absolute;
   inset: 0;
   background: radial-gradient(
-      30rem 22rem at 84% 2%,
-      rgba(231, 163, 48, 0.3),
-      transparent 66%
+      36rem 26rem at 84% 0%,
+      rgba(231, 163, 48, 0.48),
+      transparent 64%
     ),
     radial-gradient(
-      38rem 26rem at 96% 46%,
-      rgba(30, 132, 194, 0.14),
+      44rem 30rem at 98% 48%,
+      rgba(30, 132, 194, 0.28),
+      transparent 68%
+    ),
+    radial-gradient(
+      40rem 30rem at 0% 76%,
+      rgba(30, 132, 194, 0.26),
       transparent 70%
     ),
     radial-gradient(
-      34rem 26rem at 4% 96%,
-      rgba(30, 132, 194, 0.12),
-      transparent 72%
+      30rem 22rem at 20% 8%,
+      rgba(17, 28, 59, 0.09),
+      transparent 68%
     ),
     radial-gradient(
-      50rem 30rem at 50% -10%,
-      rgba(255, 255, 255, 0.85),
-      transparent 70%
+      54rem 32rem at 50% -12%,
+      rgba(255, 255, 255, 0.9),
+      transparent 68%
     );
   pointer-events: none;
 }
+
 
 /* ==========================================================================
    Gradients — surfaces, mesh panels, navigation island
    ========================================================================== */
 
+/*
+ * Light surfaces share one boundary colour (--seam) that is painted solid at
+ * the very top and bottom of every section and fades to transparent inside.
+ * Adjacent sections therefore meet on the same colour and there is no hard
+ * line where one gradient ends and the next begins.
+ */
+:root {
+  --seam: #f6f2e8;
+  --seam-fade: 7rem;
+}
+
 .section-surface-light {
-  background-color: #ffffff;
+  background-color: #f7f4ec;
   background-image: linear-gradient(
-    180deg,
-    #ffffff 0%,
-    #fdfcf8 58%,
-    #f7f4ec 100%
-  );
+      180deg,
+      var(--seam) 0,
+      rgba(246, 242, 232, 0) var(--seam-fade),
+      rgba(246, 242, 232, 0) calc(100% - var(--seam-fade)),
+      var(--seam) 100%
+    ),
+    radial-gradient(
+      46rem 30rem at 84% 34%,
+      rgba(231, 163, 48, 0.16),
+      transparent 66%
+    ),
+    radial-gradient(
+      50rem 32rem at 10% 74%,
+      rgba(30, 132, 194, 0.14),
+      transparent 68%
+    ),
+    linear-gradient(180deg, #fbf9f4 0%, #ffffff 48%, #f8f5ec 100%);
 }
 
 .section-surface-ivory {
   background-color: var(--color-ivory);
   background-image: linear-gradient(
-    180deg,
-    #f4f1e9 0%,
-    #efece4 46%,
-    #f8f5ee 100%
-  );
+      180deg,
+      var(--seam) 0,
+      rgba(246, 242, 232, 0) var(--seam-fade),
+      rgba(246, 242, 232, 0) calc(100% - var(--seam-fade)),
+      var(--seam) 100%
+    ),
+    radial-gradient(
+      46rem 30rem at 12% 16%,
+      rgba(30, 132, 194, 0.16),
+      transparent 64%
+    ),
+    radial-gradient(
+      48rem 30rem at 90% 82%,
+      rgba(231, 163, 48, 0.2),
+      transparent 64%
+    ),
+    linear-gradient(180deg, #f4f0e6 0%, #efece4 52%, #f5f1e6 100%);
+}
+
+/*
+ * Navy panel for small, high-attention blocks (insight cards, CTA asides).
+ * Sized in percentages so it reads the same at card scale as the large
+ * section mesh does full width.
+ */
+.card-navy {
+  color: #ffffff;
+  background-color: #0e1933;
+  background-image: radial-gradient(
+      120% 130% at 0% 0%,
+      rgba(231, 163, 48, 0.16),
+      transparent 56%
+    ),
+    radial-gradient(
+      130% 150% at 100% 100%,
+      rgba(30, 132, 194, 0.28),
+      transparent 62%
+    ),
+    linear-gradient(150deg, #121e3d 0%, #16244a 46%, #0b142b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--shadow-card);
 }
 
 .bg-mesh-navy {

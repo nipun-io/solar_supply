@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     title: "Solar procurement, made simpler. | Vasper Energy",
     description:
       "Source solar equipment, explore competitive quotations and procure customized solar kits for your business.",
+    images: ["/og-image.png"],
   },
 };
 
@@ -38,10 +39,10 @@ export default function HomePage() {
     <>
       <Hero />
       <Problems />
+      <Market />
       <Solution />
       <ProductGrid />
       <WhyVasper />
-      <Market />
       <QuoteCta />
       <FaqSection />
       <script

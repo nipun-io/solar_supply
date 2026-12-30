@@ -27,15 +27,15 @@ export function FaqSection() {
             </p>
           </Reveal>
           <Reveal delay={180}>
-            <div className="mt-6 rounded-xl border border-line bg-white p-5">
-              <p className="font-display text-[0.95rem] font-semibold text-navy-900">
+            <div className="card-navy mt-6 rounded-xl p-5">
+              <p className="font-display text-[0.95rem] font-semibold text-white">
                 Still deciding?
               </p>
-              <p className="mt-1.5 text-[0.84rem] leading-relaxed text-muted">
+              <p className="mt-1.5 text-[0.84rem] leading-relaxed text-navy-100/70">
                 Send the requirement you are working on. A quotation is the
                 clearest way to compare options.
               </p>
-              <Link href="/contact" className="btn btn-navy btn-sm mt-4">
+              <Link href="/contact" className="btn btn-gold btn-sm mt-4">
                 Request Latest Price
               </Link>
             </div>

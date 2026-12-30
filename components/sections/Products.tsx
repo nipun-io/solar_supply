@@ -133,19 +133,27 @@ export function ProductGrid() {
         </div>
 
         <Reveal className="mt-6">
-          <div className="flex flex-col items-start justify-between gap-5 rounded-2xl border border-navy-900/10 bg-[linear-gradient(120deg,#fff8e8_0%,#f4f1e9_55%,#eef4fb_100%)] p-6 sm:flex-row sm:items-center sm:p-7">
-            <div>
-              <h3 className="font-display text-[1.1rem] font-semibold text-navy-900">
+          <div className="bg-mesh-navy relative flex flex-col items-start justify-between gap-5 overflow-hidden rounded-2xl p-6 shadow-float ring-1 ring-white/10 sm:flex-row sm:items-center sm:p-7">
+            <div
+              className="pointer-events-none absolute -right-16 -top-24 h-56 w-56 rounded-full bg-gold-500/20 blur-3xl"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute -bottom-24 left-10 h-48 w-48 rounded-full bg-blue-500/15 blur-3xl"
+              aria-hidden="true"
+            />
+            <div className="relative">
+              <h3 className="font-display text-[1.1rem] font-semibold text-white">
                 Need a combination that isn&apos;t listed?
               </h3>
-              <p className="mt-1 max-w-xl text-[0.88rem] text-muted">
+              <p className="mt-1 max-w-xl text-[0.88rem] text-navy-100/70">
                 Send your bill of materials and we will source the matching
                 components across categories.
               </p>
             </div>
             <Link
               href="/customized-solar-solutions"
-              className="btn btn-navy btn-sm shrink-0"
+              className="btn btn-gold btn-sm relative shrink-0"
             >
               Customized kits
               <ArrowRight className="btn-arrow h-4 w-4" />
